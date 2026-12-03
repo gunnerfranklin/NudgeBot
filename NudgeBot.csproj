@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>NudgeBot</AssemblyName>
+    <RootNamespace>FocusNudge</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="logo-white.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="logo-black.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
