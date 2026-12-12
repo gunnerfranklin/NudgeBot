@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Your account — Nudge Bot</title>
+  <link rel="icon" href="assets/robot-mark-white.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .account{min-height:calc(100vh - 82px);display:grid;place-items:center;padding:30px 0}
+    .account-card{width:min(400px,100%);padding:34px 30px;text-align:center;border:1px solid var(--stroke-strong);border-radius:22px;background:var(--surface);box-shadow:var(--shadow)}
+    .account-card img{width:104px;margin:0 auto 12px}
+    .account-card h1{margin:0 0 8px;font-size:26px;letter-spacing:-.04em}
+    .account-card p{margin:0 0 6px;color:var(--muted)}
+    .account-card form{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+    .account-card input{font:inherit;padding:12px 14px;border-radius:11px;border:1px solid var(--stroke-strong);background:var(--bg-soft);color:var(--text)}
+    .account-card input:focus-visible{outline:2px solid var(--purple);outline-offset:1px}
+    .account-card button{border:0}
+    .account-card button:disabled{opacity:.6;cursor:default}
+    #err{min-height:1.4em;margin:0;color:#ff8fa8}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="index.html" aria-label="Nudge Bot"><img src="assets/robot-mark-white.png" alt="" class="brand-mark"><span class="brand-word">Nudge<span>Bot</span></span></a></div></header>
+  <main class="account container"><div class="account-card">
+    <img src="assets/robot-mark-white.png" alt="">
+    <h1 id="title">Nudge Bot</h1>
+    <p id="msg"></p>
+    <form id="form" hidden>
+      <input id="pw" type="password" placeholder="New password" minlength="6" required autocomplete="new-password" aria-label="New password">
+      <input id="pw2" type="password" placeholder="Repeat new password" minlength="6" required autocomplete="new-password" aria-label="Repeat new password">
+      <button class="button button-primary" id="btn">Change password</button>
+      <p id="err" role="alert"></p>
+    </form>
+  </div></main>
+<script>
+// Both values are public by design. Use the same ones as supabase.json in the app. Never use the secret key.
+const SUPABASE_URL = "https://orvwpsqpacjalakuofos.supabase.co";
+const ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9ydndwc3FwYWNqYWxha3VvZm9zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMTczMDEsImV4cCI6MjExMjU5MzMwMX0.Lsuf31ophGU8ZnXdC_VUZJ5f_f_P_sh42uS4u-g0SUg";
+
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.hash.slice(1));
+history.replaceState(null, '', location.pathname); // keep tokens out of the address bar and history
+const token = params.get('access_token'), type = params.get('type'), failure = params.get('error_description');
+function say(title, msg) { $('title').textContent = title; $('msg').textContent = msg; }
+
+if (failure) say('That link did not work', failure.replace(/\+/g, ' ') + ' Go back to Nudge Bot and try again.');
+else if (token && type === 'recovery') { say('Choose a new password', 'Type it twice, then go back to Nudge Bot and sign in.'); $('form').hidden = false; }
+else if (token) say('Email confirmed', 'You can close this tab and sign in to Nudge Bot.');
+else say('Nudge Bot', 'Open the link from your email to confirm your account or reset your password.');
+
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  $('err').textContent = '';
+  if ($('pw').value !== $('pw2').value) { $('err').textContent = 'The passwords do not match.'; return; }
+  $('btn').disabled = true;
+  try {
+    const res = await fetch(SUPABASE_URL + '/auth/v1/user', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', apikey: ANON_KEY, Authorization: 'Bearer ' + token },
+      body: JSON.stringify({ password: $('pw').value })
+    });
+    if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error(j.msg || j.message || 'Something went wrong.'); }
+    $('form').hidden = true;
+    say('Password changed', 'Go back to Nudge Bot and sign in with your new password.');
+  } catch (err) {
+    $('err').textContent = err.message === 'Failed to fetch' ? 'Could not reach the server. Check your internet.' : err.message;
+    $('btn').disabled = false;
+  }
+};
+</script>
+</body>
+</html>

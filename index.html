@@ -1,76 +1,65 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nudge Bot</title>
-<style>
-:root{--bg:#fff;--text:#121212;--muted:#666;--line:#ddd;--accent:#8157ff}
-@media(prefers-color-scheme:dark){:root{--bg:#080808;--text:#f7f7f7;--muted:#9a9a9a;--line:#2a2a2a}}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--text);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
-main{width:min(360px,100% - 32px);text-align:center}
-img{width:96px;margin-bottom:12px}
-.dark{display:none}
-@media(prefers-color-scheme:dark){.dark{display:inline}.light{display:none}}
-h1{font-size:24px;margin:0 0 8px}
-p{color:var(--muted);margin:0 0 16px}
-form{display:flex;flex-direction:column;gap:10px;margin-top:16px}
-input,button{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
-button{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;cursor:pointer}
-button:disabled{opacity:.6}
-#err{color:#d33;min-height:1.4em;margin:0}
-[hidden]{display:none!important}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080711">
+  <meta name="description" content="Download Nudge Bot for Windows — plan tasks, organize your week, and stay on track.">
+  <title>Download Nudge Bot</title>
+  <link rel="icon" href="assets/robot-mark-white.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-<main>
-  <img class="light" src="logo-black.png" alt=""><img class="dark" src="logo-white.png" alt="">
-  <h1 id="title">Nudge Bot</h1>
-  <p id="msg"></p>
-  <form id="form" hidden>
-    <input id="pw" type="password" placeholder="New password" minlength="6" required autocomplete="new-password" aria-label="New password">
-    <input id="pw2" type="password" placeholder="Repeat new password" minlength="6" required autocomplete="new-password" aria-label="Repeat new password">
-    <button id="btn">Change password</button>
-    <p id="err" role="alert"></p>
-  </form>
-</main>
+<body class="download-only">
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Nudge Bot"><img src="assets/robot-mark-white.png" alt="" class="brand-mark"><span class="brand-word">Nudge<span>Bot</span></span></a>
+      <span class="download-header-label">OFFICIAL WINDOWS DOWNLOAD</span>
+    </div>
+  </header>
+  <main class="download-portal container">
+    <section class="download-hero">
+      <div class="download-copy">
+        <div class="eyebrow"><span class="eyebrow-pulse"></span> PLAN · FOCUS · ACHIEVE</div>
+        <h1>Your next step starts <span class="gradient-text">here.</span></h1>
+        <p class="download-lead">Keep your tasks organized, plan your week, and get gentle reminders to stay on track — all from your Windows desktop.</p>
+        <a class="button button-primary download-cta" id="download-btn" href="https://github.com/gunnerfranklin/NudgeBot/releases/latest">Download for Windows <span aria-hidden="true">↓</span></a>
+        <p class="download-note" id="download-note">Downloads the installer from the latest official release. If it can't start, you'll be taken to the release page instead.</p>
+        <div class="download-facts"><span>✓ Windows desktop app</span><span>✓ Free to download</span><span>✓ Official release</span></div>
+      </div>
+      <div class="download-art" aria-hidden="true">
+        <div class="download-art-glow"></div>
+        <div class="download-app-tile"><img src="assets/robot-mark-white.png" alt=""><span>NUDGE BOT</span><small>STAY ON TRACK</small></div>
+        <div class="download-orbit orbit-one"></div><div class="download-orbit orbit-two"></div>
+        <div class="download-float-card"><span class="float-check">✓</span><span><b>One step at a time.</b><small>Make progress every day.</small></span></div>
+      </div>
+    </section>
+    <section class="download-details">
+      <div class="download-detail"><span class="detail-icon">▦</span><div><h2>Plan your day</h2><p>Organize tasks, priorities, categories, and due dates.</p></div></div>
+      <div class="download-detail"><span class="detail-icon">◷</span><div><h2>Stay on track</h2><p>Get customizable reminders when you need a nudge.</p></div></div>
+      <div class="download-detail"><span class="detail-icon">↗</span><div><h2>See your progress</h2><p>Track completed tasks and build consistency.</p></div></div>
+    </section>
+    <section class="download-footnote" id="install-help" style="margin:0 0 20px"><span class="footnote-icon">i</span><p style="font-size:.85rem"><b>After you download:</b> open <b>Setup.exe</b> and Nudge Bot installs in a few seconds. Windows may show a blue "Windows protected your PC" box because the app isn't code-signed yet. Click <b>More info</b>, then <b>Run anyway</b>. The first time you open the app, create a free account with your email and confirm it from the message we send.</p></section>
+    <section class="release-panel">
+      <div><span class="release-label">DOWNLOADS & UPDATES</span><h2>Always get the official version.</h2><p>New installers and release notes will be published on the official GitHub Releases page.</p></div>
+      <a class="button button-secondary" href="https://github.com/gunnerfranklin/NudgeBot/releases">View all releases <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer class="site-footer download-footer"><div class="container footer-bottom"><span>© 2026 Nudge Bot</span><a href="https://github.com/gunnerfranklin/NudgeBot" target="_blank" rel="noopener noreferrer">GitHub project ↗</a></div></footer>
 <script>
-// Both values are public by design. Use the same ones as supabase.json in the app. Never use the secret key.
-const SUPABASE_URL = "https://orvwpsqpacjalakuofos.supabase.co";
-const ANON_KEY = "PASTE YOUR KEY HERE";
-
-const $ = id => document.getElementById(id);
-const params = new URLSearchParams(location.hash.slice(1));
-history.replaceState(null, '', location.pathname); // keep tokens out of the address bar and history
-const token = params.get('access_token'), type = params.get('type'), failure = params.get('error_description');
-
-function say(title, msg) { $('title').textContent = title; $('msg').textContent = msg; }
-
-if (failure) say('That link did not work', failure.replace(/\+/g, ' ') + ' Go back to Nudge Bot and try again.');
-else if (token && type === 'recovery') { say('Choose a new password', 'Type it twice, then go back to Nudge Bot and sign in.'); $('form').hidden = false; }
-else if (token) say('Email confirmed', 'You can close this tab and sign in to Nudge Bot.');
-else say('Nudge Bot', 'Open the link from your email to confirm your account or reset your password.');
-
-$('form').onsubmit = async e => {
-  e.preventDefault();
-  $('err').textContent = '';
-  if ($('pw').value !== $('pw2').value) { $('err').textContent = 'The passwords do not match.'; return; }
-  $('btn').disabled = true;
-  try {
-    const res = await fetch(SUPABASE_URL + '/auth/v1/user', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json', apikey: ANON_KEY, Authorization: 'Bearer ' + token },
-      body: JSON.stringify({ password: $('pw').value })
-    });
-    if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error(j.msg || j.message || 'Something went wrong.'); }
-    $('form').hidden = true;
-    say('Password changed', 'Go back to Nudge Bot and sign in with your new password.');
-  } catch (err) {
-    $('err').textContent = err.message === 'Failed to fetch' ? 'Could not reach the server. Check your internet.' : err.message;
-    $('btn').disabled = false;
-  }
-};
+(() => {
+  const btn = document.getElementById('download-btn'), note = document.getElementById('download-note');
+  fetch('https://api.github.com/repos/gunnerfranklin/NudgeBot/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(rel => {
+      const file = (rel.assets || []).find(a => /setup\.exe$/i.test(a.name));
+      if (!file) return;
+      btn.href = file.browser_download_url;
+      note.textContent = 'Version ' + String(rel.tag_name).replace(/^v/i, '') + ' \u00b7 ' + Math.round(file.size / 1048576) + ' MB \u00b7 Windows 10 or 11 (64-bit)';
+    })
+    .catch(() => {}); // keeps the release-page link
+})();
 </script>
 </body>
 </html>
